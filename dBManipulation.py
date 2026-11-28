@@ -1,6 +1,6 @@
 import os
 
-path = "C:/Study/612/Project/facedB/"
+path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "facedB")
 dirList = os.listdir(path)
 
 startw = '7_Parth_'
@@ -11,5 +11,5 @@ for file in dirList:
     if file.startswith( startw ):
         newName = startw + str(counter) + extention
         print( newName )
-        os.rename( file, newName )
+        os.rename( os.path.join(path, file), os.path.join(path, newName) )
         counter += 1
